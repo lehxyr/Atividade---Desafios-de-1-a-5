@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafios</title>
+</head>
+<body>
+    
+    <h2>Desafio 1</h2>
+
+    <div>
+        <input type="text" id="inputNome" placeholder="Digite seu nome">
+        <button onclick="adicionarNome()">Adicionar</button>
+
+        <ul id="listaNomes"></ul>
+
+    </div>
+    
+    <h2>Desafio 2</h2>
+
+    <div>
+         <input type="number" id="inputNumero" placeholder="Digite um número">
+            <button onclick="gerarTabuada()">Adicionar</button>
+
+            <ul id="resultadoTabuada"></ul>
+    </div>
+
+   <div>
+        <h2>Desafio 3</h2>
+        <input type="text" id="inputFrase" placeholder="Digite uma frase">
+        <button onclick="contarVogais()">Contar Vogais</button>
+
+    </div>
+
+    
+    <div>
+        <h2>Desafio 4 </h2>
+        <input type="number" id="inputIdade" placeholder="Digite outra idade">
+        <button onclick="adicionarIdade()">Adicionar</button>
+        <ul id="listaIdades"></ul>
+        <p>Média das idades: <span id="mediaIdades">0</span></p>
+
+    </div>
+
+
+    <div>
+        <h2> Desafio 5</h2>
+
+        <input type="text" id="tarefa" placeholder="Digite uma tarefa">
+        <button onclick="adicionarTarefa()">Adicionar</button>
+
+        <ul id="lista"></ul>
+
+    </div>
+
+<script>
+    function adicionarNome() {
+        const input = document.getElementById('inputNome');
+        const nome = input.value.trim();
+        if (nome) {
+            const lista = document.getElementById('listaNomes');
+            const item = document.createElement('li');
+            item.textContent = nome;
+            lista.appendChild(item);
+            input.value = '';
+        } else {
+            alert('Por favor, digite um nome válido.');
+        }
+    }
+
+    function gerarTabuada() {
+        const input = document.getElementById('inputNumero');
+        const numero = parseInt(input.value);
+        if (!isNaN(numero)) {
+            const resultado = document.getElementById('resultadoTabuada');
+            resultado.innerHTML = ''; 
+            for (let i = 1; i <= 10; i++) {
+                const item = document.createElement('li');
+
+                item.textContent = `${numero} x ${i} = ${numero * i}`;
+                resultado.appendChild(item);
+            }
+            input.value = '';
+        } else {
+            alert('Por favor, digite um número válido.');
+        }
+    }
+
+    function contarVogais() {
+        const input = document.getElementById('inputFrase');
+        const frase = input.value.toLowerCase();
+        const vogais = 'aeiouàáâãäåèéêëìíîïòóôõöùúûü';
+        let contador = 0;
+        for (let char of frase) {
+            if (vogais.includes(char)) contador++;
+        }
+        alert(`A frase contém ${contador} vogais.`);
+    }
+
+        let idades = []; 
+
+    function adicionarIdade() {
+        const input = document.getElementById('inputIdade');
+        const idade = parseInt(input.value);
+
+        if (!isNaN(idade)) {
+            const lista = document.getElementById('listaNomes');
+            const listaUl = document.getElementById('listaIdades');
+            const item = document.createElement('li');
+            item.textContent = idade;
+            listaUl.appendChild(item);
+
+            idades.push(idade); 
+            let soma = 0;
+            for (let i = 0; i < idades.length; i++) {
+                soma += idades[i];
+            }
+            const media = soma / idades.length;
+
+            document.getElementById('mediaIdades').textContent = Number(media.toFixed(2));
+
+            input.value = '';
+        } else {
+            alert('Por favor, digite uma idade válida.');
+        }
+    }
+
+
+
+        let tarefas = []
+
+function adicionarTarefa(){
+
+    let texto = document.getElementById("tarefa").value
+
+    if(texto == ""){
+        alert("Digite uma tarefa")
+    }
+
+    tarefas.push(texto)
+
+    atualizarLista()
+
+    document.getElementById("tarefa").value = ""
+}
+
+function removerTarefa(posicao){
+    tarefas.splice(posicao, 1)
+    atualizarLista()
+}
+
+function atualizarLista(){
+
+    let lista = document.getElementById("lista")
+    lista.innerHTML = ""
+
+    for(var i = 0; i < tarefas.length; i++){
+
+        lista.innerHTML +=
+        "<li>" + tarefas[i] +
+        " <button onclick='removerTarefa(" + i + ")'>Remover</button></li>"
+    }
+}
+
+</script>
+
+
+</body>
+</html>
